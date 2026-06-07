@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Grehni — The Operating System for Every Space</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital,wght@0,400;1,400&family=Syne:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Syne', sans-serif;
+    background: #050505;
+    color: #f2efe9;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 4rem;
+    border-bottom: 0.5px solid rgba(255,255,255,0.07);
+    background: #050505;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo { font-family: 'Instrument Serif', serif; font-size: 26px; color: #f2efe9; letter-spacing: -0.5px; text-decoration: none; }
+  .logo b { color: #00C27C; font-weight: 400; }
+  .nav-r { display: flex; gap: 2rem; align-items: center; }
+  .nl { font-size: 12px; color: rgba(255,255,255,0.35); cursor: pointer; letter-spacing: 0.03em; text-decoration: none; transition: color 0.2s; }
+  .nl:hover { color: rgba(255,255,255,0.7); }
+  .ncta {
+    font-size: 12px; font-weight: 700; padding: 9px 22px;
+    border-radius: 5px; background: #00C27C; color: #050505;
+    border: none; cursor: pointer; font-family: inherit;
+    letter-spacing: 0.04em; text-transform: uppercase;
+    transition: background 0.2s;
+  }
+  .ncta:hover { background: #00a869; }
+
+  /* HERO */
+  .hero {
+    padding: 8rem 4rem 6rem;
+    text-align: center;
+    border-bottom: 0.5px solid rgba(255,255,255,0.07);
+  }
+  .ticker {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: #00C27C; border: 0.5px solid rgba(0,194,124,0.3);
+    padding: 5px 16px; border-radius: 99px; margin-bottom: 2.5rem;
+  }
+  .tdot { width: 5px; height: 5px; border-radius: 50%; background: #00C27C; animation: blink 1.8s infinite; }
+  @keyframes blink { 0%,100%{opacity:1;transform:scale(1);} 50%{opacity:0.2;transform:scale(0.7);} }
+  .hero h1 {
+    font-family: 'Instrument Serif', serif;
+    font-size: 76px; font-weight: 400; line-height: 1.0;
+    color: #f2efe9; max-width: 820px; margin: 0 auto 1.75rem;
+    letter-spacing: -1.5px;
+  }
+  .hero h1 em { font-style: italic; color: #00C27C; }
+  .hero-sub {
+    font-size: 17px; font-weight: 400; color: rgba(255,255,255,0.4);
+    max-width: 520px; margin: 0 auto 3rem; line-height: 1.8;
+  }
+  .hbtns { display: flex; justify-content: center; gap: 12px; margin-bottom: 4rem; flex-wrap: wrap; }
+  .bp {
+    padding: 14px 36px; background: #00C27C; color: #050505;
+    border: none; border-radius: 5px; font-size: 13px; font-weight: 700;
+    cursor: pointer; font-family: inherit; letter-spacing: 0.04em;
+    text-transform: uppercase; transition: background 0.2s;
+  }
+  .bp:hover { background: #00a869; }
+  .bg {
+    padding: 14px 28px; background: transparent;
+    border: 0.5px solid rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.5); border-radius: 5px;
+    font-size: 13px; cursor: pointer; font-family: inherit;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .bg:hover { border-color: rgba(255,255,255,0.35); color: rgba(255,255,255,0.75); }
+  .stat-row { display: flex; justify-content: center; gap: 4rem; flex-wrap: wrap; }
+  .stat-item { text-align: center; }
+  .stat-num { font-family: 'Instrument Serif', serif; font-size: 40px; color: #f2efe9; letter-spacing: -0.5px; }
+  .stat-num span { color: #00C27C; }
+  .stat-label { font-size: 11px; color: rgba(255,255,255,0.25); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 4px; }
+
+  /* MARQUEE */
+  .marquee-wrap {
+    overflow: hidden;
+    border-top: 0.5px solid rgba(255,255,255,0.07);
+    border-bottom: 0.5px solid rgba(255,255,255,0.07);
+    padding: 14px 0; background: #080808;
+  }
+  .marquee-inner {
+    display: flex; gap: 3rem;
+    animation: scroll 20s linear infinite;
+    white-space: nowrap; width: max-content;
+  }
+  @keyframes scroll { 0%{transform:translateX(0);} 100%{transform:translateX(-50%);} }
+  .mitem { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.2); }
+  .mitem b { color: rgba(0,194,124,0.6); font-weight: 500; }
+
+  /* SECTION SHARED */
+  section { padding: 6rem 4rem; border-bottom: 0.5px solid rgba(255,255,255,0.07); }
+  .sec-eyebrow { font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: #00C27C; margin-bottom: 1rem; }
+  .sec-title {
+    font-family: 'Instrument Serif', serif;
+    font-size: 48px; font-weight: 400; color: #f2efe9;
+    line-height: 1.08; letter-spacing: -0.8px; margin-bottom: 1rem;
+  }
+  .sec-title em { font-style: italic; }
+  .sec-desc { font-size: 14px; color: rgba(255,255,255,0.35); line-height: 1.8; max-width: 360px; }
+
+  /* VOICE SECTION */
+  .two-col { display: flex; gap: 4rem; align-items: flex-start; flex-wrap: wrap; }
+  .col-left, .col-right { flex: 1; min-width: 280px; }
+  .voice-card {
+    background: #0e0e0e;
+    border: 0.5px solid rgba(255,255,255,0.09);
+    border-radius: 16px; padding: 1.75rem;
+  }
+  .vc-header { display: flex; align-items: center; gap: 10px; margin-bottom: 1.5rem; }
+  .vc-icon {
+    width: 36px; height: 36px; border-radius: 9px;
+    background: rgba(0,194,124,0.12);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; color: #00C27C; flex-shrink: 0;
+  }
+  .vc-title { font-size: 13px; font-weight: 700; color: #f2efe9; letter-spacing: 0.02em; }
+  .vc-sub { font-size: 11px; color: rgba(255,255,255,0.2); margin-top: 2px; }
+  .chat { display: flex; flex-direction: column; gap: 12px; }
+  .cmsg { display: flex; gap: 10px; align-items: flex-start; }
+  .cav {
+    width: 28px; height: 28px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 700; flex-shrink: 0; margin-top: 2px;
+  }
+  .uav { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.4); }
+  .gav { background: rgba(0,194,124,0.15); color: #00C27C; }
+  .cbubble { font-size: 13px; line-height: 1.6; padding: 10px 14px; border-radius: 9px; }
+  .ubub { background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.6); }
+  .gbub { background: rgba(0,194,124,0.08); color: #6DEDD4; border: 0.5px solid rgba(0,194,124,0.15); }
+  .wave-bar-row { display: flex; align-items: center; gap: 3px; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 0.5px solid rgba(255,255,255,0.06); }
+  .wbar { width: 3px; border-radius: 99px; background: #00C27C; height: 4px; transition: height 0.25s ease; }
+  .wlabel { font-size: 11px; color: rgba(255,255,255,0.2); margin-left: 8px; font-style: italic; }
+
+  /* CONTROLS GRID */
+  .ctrl-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1px; background: rgba(255,255,255,0.06);
+    border-radius: 14px; overflow: hidden; margin-top: 3rem;
+  }
+  .cg-item { background: #0d0d0d; padding: 1.5rem 1.25rem; transition: background 0.2s; }
+  .cg-item:hover { background: #111; }
+  .cg-icon { font-size: 22px; color: #00C27C; margin-bottom: 10px; }
+  .cg-name { font-size: 13px; font-weight: 700; color: #f2efe9; letter-spacing: 0.02em; margin-bottom: 4px; }
+  .cg-desc { font-size: 12px; color: rgba(255,255,255,0.25); line-height: 1.55; }
+
+  /* AI SECTION */
+  .ai-sec { background: #070707; }
+  .ai-metrics { display: flex; flex-direction: column; gap: 12px; }
+  .ai-metric {
+    background: #0d0d0d; border: 0.5px solid rgba(255,255,255,0.07);
+    border-radius: 12px; padding: 1.25rem;
+  }
+  .am-label { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.2); margin-bottom: 8px; }
+  .am-val { font-family: 'Instrument Serif', serif; font-size: 40px; color: #f2efe9; letter-spacing: -0.5px; line-height: 1; }
+  .am-val span { color: #00C27C; }
+  .am-sub { font-size: 11px; color: rgba(255,255,255,0.2); margin-top: 5px; }
+  .am-bar { height: 3px; background: rgba(255,255,255,0.05); border-radius: 99px; margin-top: 14px; overflow: hidden; }
+  .am-fill { height: 100%; border-radius: 99px; background: #00C27C; }
+  .ai-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 2rem; }
+  .aitag {
+    font-size: 11px; padding: 5px 13px; border-radius: 99px;
+    border: 0.5px solid rgba(0,194,124,0.2); color: #00C27C;
+    background: rgba(0,194,124,0.05);
+  }
+
+  /* CAMERA */
+  .cam-ui {
+    background: #0e0e0e; border: 0.5px solid rgba(255,255,255,0.09);
+    border-radius: 16px; overflow: hidden;
+  }
+  .cam-top {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 12px 16px; border-bottom: 0.5px solid rgba(255,255,255,0.05);
+  }
+  .cam-live { display: flex; align-items: center; gap: 6px; font-size: 10px; color: rgba(255,255,255,0.25); letter-spacing: 0.1em; text-transform: uppercase; }
+  .live-dot { width: 6px; height: 6px; border-radius: 50%; background: #FF4545; animation: blink 1.5s infinite; }
+  .cam-loc { font-size: 10px; color: rgba(255,255,255,0.2); }
+  .cam-body { padding: 1.25rem; display: flex; flex-direction: column; gap: 8px; }
+  .cam-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 9px 12px; background: rgba(255,255,255,0.03); border-radius: 8px;
+  }
+  .cam-key { font-size: 12px; color: rgba(255,255,255,0.3); }
+  .cam-val { font-size: 12px; color: #6DEDD4; font-weight: 500; }
+  .cam-alert {
+    display: flex; align-items: center; gap: 8px; padding: 11px 13px;
+    background: rgba(0,194,124,0.06); border: 0.5px solid rgba(0,194,124,0.15);
+    border-radius: 9px; font-size: 12px; color: #6DEDD4; line-height: 1.5;
+  }
+
+  /* SPACES */
+  .sp-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 1px; background: rgba(255,255,255,0.06);
+    border-radius: 14px; overflow: hidden; margin-top: 2.5rem;
+  }
+  .sp-card { background: #0a0a0a; padding: 2rem 1.5rem; transition: background 0.2s; }
+  .sp-card:hover { background: #0f0f0f; }
+  .sp-num { font-family: 'Instrument Serif', serif; font-size: 30px; color: rgba(255,255,255,0.08); margin-bottom: 1.25rem; }
+  .sp-icon { font-size: 24px; color: #00C27C; margin-bottom: 10px; }
+  .sp-name { font-size: 14px; font-weight: 700; color: #f2efe9; margin-bottom: 7px; letter-spacing: 0.02em; }
+  .sp-desc { font-size: 12px; color: rgba(255,255,255,0.25); line-height: 1.65; }
+
+  /* TECH */
+  .tech-sec { background: #070707; }
+  .tech-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 12px; margin-top: 2.5rem;
+  }
+  .tech-item {
+    padding: 1.5rem; border: 0.5px solid rgba(255,255,255,0.07);
+    border-radius: 12px; background: #0d0d0d; transition: border-color 0.2s;
+  }
+  .tech-item:hover { border-color: rgba(0,194,124,0.2); }
+  .tech-icon { font-size: 22px; color: #00C27C; margin-bottom: 12px; }
+  .tech-name { font-size: 13px; font-weight: 700; color: #f2efe9; margin-bottom: 6px; letter-spacing: 0.02em; }
+  .tech-desc { font-size: 12px; color: rgba(255,255,255,0.28); line-height: 1.6; }
+  .tech-badge {
+    display: inline-block; margin-top: 12px; font-size: 10px; padding: 3px 9px;
+    border-radius: 4px; background: rgba(0,194,124,0.1); color: #00C27C;
+    border: 0.5px solid rgba(0,194,124,0.2); letter-spacing: 0.06em; text-transform: uppercase;
+  }
+
+  /* CTA */
+  .cta-section { padding: 8rem 4rem; text-align: center; border-bottom: none; }
+  .cta-label { font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: #00C27C; margin-bottom: 1.5rem; }
+  .cta-h {
+    font-family: 'Instrument Serif', serif;
+    font-size: 62px; font-weight: 400; color: #f2efe9;
+    letter-spacing: -1px; line-height: 1.05; margin-bottom: 1.25rem;
+  }
+  .cta-h em { font-style: italic; color: #00C27C; }
+  .cta-sub { font-size: 15px; color: rgba(255,255,255,0.3); margin-bottom: 3rem; line-height: 1.8; }
+  .cta-form { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 1.25rem; }
+  .einput {
+    padding: 13px 20px; background: rgba(255,255,255,0.04);
+    border: 0.5px solid rgba(255,255,255,0.12); border-radius: 5px;
+    font-size: 14px; color: #f2efe9; font-family: inherit; width: 300px; outline: none;
+    transition: border-color 0.2s;
+  }
+  .einput:focus { border-color: rgba(0,194,124,0.4); }
+  .einput::placeholder { color: rgba(255,255,255,0.15); }
+  .cbtn {
+    padding: 13px 32px; background: #00C27C; color: #050505;
+    border: none; border-radius: 5px; font-size: 13px; font-weight: 700;
+    cursor: pointer; font-family: inherit; letter-spacing: 0.04em; text-transform: uppercase;
+    transition: background 0.2s;
+  }
+  .cbtn:hover { background: #00a869; }
+  .cta-note { font-size: 11px; color: rgba(255,255,255,0.12); }
+
+  /* FOOTER */
+  footer {
+    padding: 1.75rem 4rem;
+    border-top: 0.5px solid rgba(255,255,255,0.06);
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+  }
+  .flogo { font-family: 'Instrument Serif', serif; font-size: 20px; color: #f2efe9; text-decoration: none; }
+  .flogo b { color: #00C27C; font-weight: 400; }
+  .flinks { display: flex; gap: 2rem; }
+  .fl { font-size: 12px; color: rgba(255,255,255,0.2); cursor: pointer; text-decoration: none; transition: color 0.2s; }
+  .fl:hover { color: rgba(255,255,255,0.5); }
+  .fcopy { font-size: 11px; color: rgba(255,255,255,0.1); }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-r .nl { display: none; }
+    .hero { padding: 5rem 1.5rem 4rem; }
+    .hero h1 { font-size: 44px; }
+    section { padding: 4rem 1.5rem; }
+    .two-col { flex-direction: column; }
+    .ctrl-grid { grid-template-columns: repeat(2,1fr); }
+    .sp-grid { grid-template-columns: repeat(2,1fr); }
+    .tech-grid { grid-template-columns: repeat(2,1fr); }
+    .stat-row { gap: 2rem; }
+    footer { padding: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="#">Gre<b>hni</b></a>
+  <div class="nav-r">
+    <a class="nl" href="#product">Product</a>
+    <a class="nl" href="#spaces">Use Cases</a>
+    <a class="nl" href="#tech">Technology</a>
+    <button class="ncta" onclick="document.querySelector('.einput').focus(); document.querySelector('.cta-section').scrollIntoView({behavior:'smooth'})">Request Demo</button>
+  </div>
+</nav>
+
+<section class="hero" id="home">
+  <div class="ticker"><span class="tdot"></span> Spatial AI — Now in Beta</div>
+  <h1>The operating system<br>for <em>every space.</em></h1>
+  <p class="hero-sub">Grehni is an AI-native platform that gives any space — hotel, office, home, or venue — a voice, a brain, and full autonomous control.</p>
+  <div class="hbtns">
+    <button class="bp" onclick="document.querySelector('#product').scrollIntoView({behavior:'smooth'})">See it live ↗</button>
+    <button class="bg" onclick="document.querySelector('#tech').scrollIntoView({behavior:'smooth'})">Explore technology</button>
+  </div>
+  <div class="stat-row">
+    <div class="stat-item">
+      <div class="stat-num">40<span>%</span></div>
+      <div class="stat-label">Energy reduction</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num"><span>&lt;</span>0.3s</div>
+      <div class="stat-label">Voice response time</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">200<span>+</span></div>
+      <div class="stat-label">Devices supported</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">99<span>.9%</span></div>
+      <div class="stat-label">Uptime SLA</div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee-wrap">
+  <div class="marquee-inner">
+    <span class="mitem">Voice Control <b>•</b></span>
+    <span class="mitem">Camera Vision AI <b>•</b></span>
+    <span class="mitem">Climate Automation <b>•</b></span>
+    <span class="mitem">Smart Access <b>•</b></span>
+    <span class="mitem">Music Intelligence <b>•</b></span>
+    <span class="mitem">Coffee & Kitchen <b>•</b></span>
+    <span class="mitem">Guest Personalization <b>•</b></span>
+    <span class="mitem">Energy Optimization <b>•</b></span>
+    <span class="mitem">Real-time Analytics <b>•</b></span>
+    <span class="mitem">Voice Control <b>•</b></span>
+    <span class="mitem">Camera Vision AI <b>•</b></span>
+    <span class="mitem">Climate Automation <b>•</b></span>
+    <span class="mitem">Smart Access <b>•</b></span>
+    <span class="mitem">Music Intelligence <b>•</b></span>
+    <span class="mitem">Coffee & Kitchen <b>•</b></span>
+    <span class="mitem">Guest Personalization <b>•</b></span>
+    <span class="mitem">Energy Optimization <b>•</b></span>
+    <span class="mitem">Real-time Analytics <b>•</b></span>
+  </div>
+</div>
+
+<section id="product">
+  <div class="sec-eyebrow">Core product</div>
+  <div class="two-col" style="margin-bottom:3rem;">
+    <div class="col-left">
+      <h2 class="sec-title">Talk to your space.<br><em>It listens.</em></h2>
+      <p class="sec-desc">Natural language control of every device in your space — powered by a real-time AI model trained on spatial context. Like Alexa, but far more intelligent.</p>
+    </div>
+  </div>
+  <div class="voice-card">
+    <div class="vc-header">
+      <div class="vc-icon"><i class="ti ti-sparkles"></i></div>
+      <div>
+        <div class="vc-title">Grehni Assistant</div>
+        <div class="vc-sub">Live — Conference Room B, Floor 3</div>
+      </div>
+    </div>
+    <div class="chat">
+      <div class="cmsg">
+        <div class="cav uav">JD</div>
+        <div class="cbubble ubub">"Grehni, I have investors coming in 20 minutes. Set up the boardroom."</div>
+      </div>
+      <div class="cmsg">
+        <div class="cav gav"><i class="ti ti-sparkles" style="font-size:10px;"></i></div>
+        <div class="cbubble gbub">Boardroom ready. Lights at presentation mode, AC set to 70°F, screen mirroring enabled, coffee brewing for 6, and front gate access granted for your guest list. Background music paused.</div>
+      </div>
+      <div class="cmsg">
+        <div class="cav uav">JD</div>
+        <div class="cbubble ubub">"Play something calm in the lobby while they wait."</div>
+      </div>
+      <div class="cmsg">
+        <div class="cav gav"><i class="ti ti-sparkles" style="font-size:10px;"></i></div>
+        <div class="cbubble gbub">Playing ambient jazz in lobby. Volume at 35% — calm, professional tone. I'll switch to your brand playlist once guests check in.</div>
+      </div>
+    </div>
+    <div class="wave-bar-row">
+      <div class="wbar" id="wb1"></div>
+      <div class="wbar" id="wb2"></div>
+      <div class="wbar" id="wb3"></div>
+      <div class="wbar" id="wb4"></div>
+      <div class="wbar" id="wb5"></div>
+      <div class="wbar" id="wb6"></div>
+      <div class="wbar" id="wb7"></div>
+      <span class="wlabel">Grehni is always listening...</span>
+    </div>
+  </div>
+  <div class="ctrl-grid">
+    <div class="cg-item"><div class="cg-icon"><i class="ti ti-temperature"></i></div><div class="cg-name">Climate AI</div><div class="cg-desc">Predictive HVAC control per zone, auto-adjusted by occupancy</div></div>
+    <div class="cg-item"><div class="cg-icon"><i class="ti ti-bulb"></i></div><div class="cg-name">Adaptive lighting</div><div class="cg-desc">Scene-aware, circadian-tuned, mood-responsive</div></div>
+    <div class="cg-item"><div class="cg-icon"><i class="ti ti-device-tv"></i></div><div class="cg-name">Screen control</div><div class="cg-desc">TV, projectors, digital signage — all voice-managed</div></div>
+    <div class="cg-item"><div class="cg-icon"><i class="ti ti-door"></i></div><div class="cg-name">Smart access</div><div class="cg-desc">Voice-activated gates, doors, and security locks</div></div>
+    <div class="cg-item"><div class="cg-icon"><i class="ti ti-coffee"></i></div><div class="cg-name">Kitchen automation</div><div class="cg-desc">Coffee on demand, appliance scheduling, preferences saved</div></div>
+    <div class="cg-item"><div class="cg-icon"><i class="ti ti-music"></i></div><div class="cg-name">Mood music</div><div class="cg-desc">Context-aware playlist engine — reads the room, not just the clock</div></div>
+  </div>
+</section>
+
+<section class="ai-sec">
+  <div class="two-col">
+    <div class="col-left">
+      <div class="sec-eyebrow">Intelligence layer</div>
+      <h2 class="sec-title">Not just smart.<br><em>Self-learning.</em></h2>
+      <p class="sec-desc">Grehni builds a behavioral model of each space — who uses it, when, and how — and proactively optimizes comfort, efficiency, and cost without being asked.</p>
+      <div class="ai-tags">
+        <span class="aitag">Behavioral AI</span>
+        <span class="aitag">Federated learning</span>
+        <span class="aitag">Edge compute</span>
+        <span class="aitag">LLM-powered NLP</span>
+        <span class="aitag">Predictive control</span>
+      </div>
+    </div>
+    <div class="col-right">
+      <div class="ai-metrics">
+        <div class="ai-metric">
+          <div class="am-label">Energy saved this week</div>
+          <div class="am-val">38<span>%</span></div>
+          <div class="am-sub">vs. baseline — 14 kWh recovered</div>
+          <div class="am-bar"><div class="am-fill" style="width:38%;"></div></div>
+        </div>
+        <div class="ai-metric">
+          <div class="am-label">Comfort score — all zones</div>
+          <div class="am-val">9.4<span>/10</span></div>
+          <div class="am-sub">Avg. occupant satisfaction index</div>
+          <div class="am-bar"><div class="am-fill" style="width:94%;"></div></div>
+        </div>
+        <div class="ai-metric">
+          <div class="am-label">Automations triggered today</div>
+          <div class="am-val">247</div>
+          <div class="am-sub">Zero manual overrides in last 6 hrs</div>
+          <div class="am-bar"><div class="am-fill" style="width:82%;"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="two-col">
+    <div class="col-left">
+      <div class="sec-eyebrow">Vision AI</div>
+      <h2 class="sec-title">Cameras that<br><em>understand.</em></h2>
+      <p class="sec-desc">Grehni's computer vision layer analyzes live feeds in real time — detecting occupancy, identifying authorized persons, reading crowd mood, and triggering instant automations. No manual input needed.</p>
+    </div>
+    <div class="col-right">
+      <div class="cam-ui">
+        <div class="cam-top">
+          <div class="cam-live"><span class="live-dot"></span> Live analysis</div>
+          <span class="cam-loc">Lobby — Cam 2</span>
+        </div>
+        <div class="cam-body">
+          <div class="cam-row"><span class="cam-key">Occupancy detected</span><span class="cam-val">4 people</span></div>
+          <div class="cam-row"><span class="cam-key">Authorized guest</span><span class="cam-val">Sarah M. — recognized</span></div>
+          <div class="cam-row"><span class="cam-key">Crowd mood estimate</span><span class="cam-val">Calm / professional</span></div>
+          <div class="cam-row"><span class="cam-key">Lighting triggered</span><span class="cam-val">Welcome scene — on</span></div>
+          <div class="cam-row"><span class="cam-key">Anomaly detection</span><span class="cam-val">All clear</span></div>
+          <div class="cam-alert">
+            <i class="ti ti-sparkles" style="font-size:15px;flex-shrink:0;"></i>
+            Grehni: Guest arrival detected — coffee started, AC adjusted, welcome screen activated.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="spaces">
+  <div class="sec-eyebrow">Use cases</div>
+  <h2 class="sec-title">One platform.<br>Every space.</h2>
+  <p class="sec-desc" style="margin-bottom:0;">From luxury hotel suites to enterprise offices — Grehni adapts to any environment.</p>
+  <div class="sp-grid">
+    <div class="sp-card">
+      <div class="sp-num">01</div>
+      <div class="sp-icon"><i class="ti ti-building"></i></div>
+      <div class="sp-name">Hotels & resorts</div>
+      <div class="sp-desc">Guest-room AI, lobby automation, check-in personalization, zero-friction stays at scale.</div>
+    </div>
+    <div class="sp-card">
+      <div class="sp-num">02</div>
+      <div class="sp-icon"><i class="ti ti-briefcase"></i></div>
+      <div class="sp-name">Corporate offices</div>
+      <div class="sp-desc">Smart meeting rooms, desk climate control, coffee scheduling, access management.</div>
+    </div>
+    <div class="sp-card">
+      <div class="sp-num">03</div>
+      <div class="sp-icon"><i class="ti ti-home"></i></div>
+      <div class="sp-name">Luxury homes</div>
+      <div class="sp-desc">Always-on personal AI. Learns your habits, manages your home proactively.</div>
+    </div>
+    <div class="sp-card">
+      <div class="sp-num">04</div>
+      <div class="sp-icon"><i class="ti ti-armchair"></i></div>
+      <div class="sp-name">Retail & venues</div>
+      <div class="sp-desc">Crowd-responsive ambiance, energy efficiency, staff voice commands — all automated.</div>
+    </div>
+  </div>
+</section>
+
+<section class="tech-sec" id="tech">
+  <div class="sec-eyebrow">Under the hood</div>
+  <h2 class="sec-title">Built on<br><em>serious technology.</em></h2>
+  <div class="tech-grid">
+    <div class="tech-item">
+      <div class="tech-icon"><i class="ti ti-brain"></i></div>
+      <div class="tech-name">LLM-powered voice</div>
+      <div class="tech-desc">Natural language understanding with spatial context — not keyword matching. Understands intent.</div>
+      <span class="tech-badge">NLP</span>
+    </div>
+    <div class="tech-item">
+      <div class="tech-icon"><i class="ti ti-eye"></i></div>
+      <div class="tech-name">Computer vision</div>
+      <div class="tech-desc">Real-time camera analysis — occupancy, identity, behavior, and anomaly detection.</div>
+      <span class="tech-badge">Vision AI</span>
+    </div>
+    <div class="tech-item">
+      <div class="tech-icon"><i class="ti ti-circuit-switchboard"></i></div>
+      <div class="tech-name">Edge computing</div>
+      <div class="tech-desc">On-premise inference. No cloud dependency — fast, private, always-on, resilient.</div>
+      <span class="tech-badge">On-device</span>
+    </div>
+    <div class="tech-item">
+      <div class="tech-icon"><i class="ti ti-lock"></i></div>
+      <div class="tech-name">Privacy-first</div>
+      <div class="tech-desc">All data stays in-building. SOC 2 compliant. No third-party data sharing ever.</div>
+      <span class="tech-badge">SOC 2</span>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="cta-label">Join the future</div>
+  <h2 class="cta-h">The intelligent space<br>starts <em>here.</em></h2>
+  <p class="cta-sub">We're onboarding select enterprise partners and investors.<br>Let's build the future of spaces together.</p>
+  <div class="cta-form">
+    <input class="einput" type="email" placeholder="Your work email" />
+    <button class="cbtn">Get in touch ↗</button>
+  </div>
+  <div class="cta-note">For enterprise demos, partnerships & investment inquiries</div>
+</section>
+
+<footer>
+  <a class="flogo" href="#">Gre<b>hni</b></a>
+  <div class="flinks">
+    <a class="fl" href="#">Privacy</a>
+    <a class="fl" href="#">Security</a>
+    <a class="fl" href="#">Careers</a>
+    <a class="fl" href="#">Press</a>
+  </div>
+  <div class="fcopy">© 2025 Grehni Inc. All rights reserved.</div>
+</footer>
+
+<script>
+  const bars = document.querySelectorAll('.wbar');
+  bars.forEach((bar, i) => {
+    setInterval(() => {
+      const h = Math.floor(Math.random() * 18) + 3;
+      bar.style.height = h + 'px';
+      bar.style.opacity = (0.3 + (h / 21) * 0.7).toFixed(2);
+    }, 250 + i * 60);
+  });
+</script>
+</body>
+</html>
